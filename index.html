@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Grimorio Detallado</title>
+    <style>
+        /* Variables CSS para la paleta de colores */
+        :root {
+            --color-moho: #4f5a43;
+            --color-sangre: #8B0000;
+            --color-beige: #d4c5a8;
+            --color-negro: #0d0d0d;
+            --color-brumoso: #e0e0e0;
+        }
+
+        /* Estilos generales del cuerpo de la página */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--color-beige);
+            color: var(--color-negro);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* Contenedor principal del wireframe */
+        .wireframe-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            border: 2px solid #ccc;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        /* Capa de superposición para simular una cuadrícula de diseño */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px);
+            background-size: 8.333% 100%; /* Simula una cuadrícula de 12 columnas */
+            pointer-events: none;
+            opacity: 0.5;
+            z-index: 9999;
+        }
+        
+        /* Estilos básicos para header, section y footer */
+        header, section, footer {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px dashed #999;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        /* Estilos del encabezado */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+            gap: 15px; /* Espacio entre elementos del header */
+        }
+        .logo-placeholder {
+            width: 100px;
+            height: 50px;
+            background-color: var(--color-negro);
+            color: var(--color-brumoso);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            flex-shrink: 0; /* Evita que el logo se encoja */
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+            font-weight: bold;
+            flex-wrap: wrap; /* Asegura responsividad en la navegación */
+            margin: 0; /* Elimina márgenes predeterminados */
+        }
+        nav ul li {
+            white-space: nowrap; /* Evita saltos de línea en elementos de menú */
+        }
+
+        /* Estilos de la sección Hero (banner principal) */
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px;
+            background-image: url('https://via.placeholder.com/1000x500/0d0d0d/e0e0e0?text=Fondo+Hero+%28Museo+Lovecraft%29'); /* Imagen de fondo de ejemplo */
+            background-size: cover;
+            background-position: center;
+            min-height: 500px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px dashed #999; /* Mantener el estilo wireframe */
+            background-color: #f9f9f9; /* Mantener el estilo wireframe */
+        }
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* Capa oscura sobre la imagen de fondo */
+            z-index: 0;
+            border-radius: 8px;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1; /* Asegura que el contenido esté sobre la capa oscura */
+        }
+        .hero h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--color-negro);
+            color: var(--color-brumoso);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+        .cta-button:hover {
+            background-color: #333;
+        }
+
+        /* Estilos del título de sección */
+        .section-title {
+            text-align: center;
+            border-bottom: 2px solid var(--color-sangre);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            color: var(--color-sangre);
+        }
+        
+        /* Contenedor de cuadrícula genérico */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        /* Placeholder para tarjetas */
+        .card-placeholder {
+            min-height: 250px;
+            background-color: var(--color-brumoso);
+            border: 1px solid var(--color-negro);
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+        }
+        .card-image {
+            width: 100%;
+            height: 150px;
+            background-color: var(--color-moho);
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            color: var(--color-brumoso);
+            text-align: center;
+        }
+        
+        /* Contenedores para miembros del equipo y personajes */
+        .team-members-container, .characters-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            padding: 20px;
+            background-color: var(--color-brumoso);
+            border: 1px dashed var(--color-moho);
+            border-radius: 8px;
+        }
+        /* Tarjetas individuales de equipo y personajes */
+        .team-member-card, .character-card {
+            text-align: center;
+            width: 200px;
+            padding: 15px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .team-member-image, .character-image {
+            width: 120px;
+            height: 120px;
+            background-color: var(--color-moho);
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-brumoso);
+            font-size: 0.9em;
+            border: 2px solid var(--color-sangre);
+        }
+        .team-member-name, .character-name {
+            font-weight: bold;
+            color: var(--color-negro);
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .character-card .cta-button {
+            padding: 8px 15px;
+            font-size: 0.9em;
+            margin-top: 10px;
+            background-color: var(--color-sangre);
+        }
+
+        /* Sección de detalles "Sobre Nosotros" */
+        .about-details-section {
+            display: grid; /* Convertir a grid para un layout responsivo */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 2 columnas en desktop, 1 en móvil */
+            gap: 25px;
+            margin-top: 40px; /* Separación del texto principal de "Sobre Nosotros" */
+        }
+
+        .about-details-section > div {
+            background-color: var(--color-brumoso);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--color-moho);
+        }
+        .about-details-section h3 {
+            color: var(--color-sangre);
+            border-bottom: 1px dashed var(--color-negro);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        /* Estilos del pie de página */
+        footer {
+            background-color: var(--color-negro);
+            color: var(--color-brumoso);
+            text-align: center;
+            padding: 30px;
+            border: none; /* Elimina el borde dashed del footer */
+            border-radius: 8px;
+        }
+        .footer-logo {
+            width: 80px;
+            height: 40px;
+            background-color: var(--color-negro);
+            color: var(--color-brumoso);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+        .love-slogan {
+            font-style: italic;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+        /* Contenedor de iconos de redes sociales */
+        .footer-social-icons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .footer-social-icon {
+            width: 35px;
+            height: 35px;
+            background-color: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9em;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .footer-social-icon:hover {
+            opacity: 0.8;
+        }
+
+        /* Estilos para la vitrina de libros/cómics destacados en la sección de recomendaciones */
+        .recommendations-showcase {
+            display: flex;
+            justify-content: center; /* Centrar las portadas */
+            gap: 20px; /* Espacio entre portadas */
+            flex-wrap: wrap; /* Para que las portadas se ajusten en móvil */
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--color-brumoso);
+            border: 1px dashed var(--color-moho);
+            border-radius: 8px;
+        }
+        .recommendations-showcase > div {
+            width: 150px; /* Ancho de la portada */
+            height: 200px; /* Altura de la portada */
+            background-color: var(--color-moho);
+            border: 1px solid var(--color-negro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-brumoso);
+            font-size: 0.8em;
+            text-align: center;
+            flex-shrink: 0; /* Evita que las portadas se encojan */
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+
+        /* Media Queries para Responsividad */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero h2 {
+                font-size: 1.8em;
+            }
+            .about-details-section {
+                grid-template-columns: 1fr; /* Una columna en pantallas pequeñas */
+            }
+            .team-members-container, .characters-container {
+                gap: 20px;
+            }
+            .team-member-card, .character-card {
+                width: 150px; /* Tamaño más pequeño para tarjetas en móvil */
+            }
+            .footer-social-icons {
+                margin-top: 15px;
+            }
+            .recommendations-showcase {
+                justify-content: center; /* Centrar portadas en pantallas pequeñas */
+            }
+            .recommendations-showcase > div {
+                width: 120px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wireframe-container">
+        <div class="grid-overlay"></div>
+        
+        <h1>Wireframe de Grimorio - Estructura Final</h1>
+        <hr>
+
+        <header>
+            <div class="logo-placeholder">logo</div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio" style="color: var(--color-negro); text-decoration: none;">Inicio</a></li>
+                    <li><a href="#sobre-nosotros" style="color: var(--color-negro); text-decoration: none;">Sobre Nosotros & Equipo</a></li>
+                    <li><a href="#explora-museo" style="color: var(--color-negro); text-decoration: none;">Explora el Museo</a></li>
+                    <li><a href="#personajes" style="color: var(--color-negro); text-decoration: none;">Personajes</a></li>
+                    <li><a href="#recomendaciones" style="color: var(--color-negro); text-decoration: none;">Recomendaciones</a></li>
+                </ul>
+            </nav>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <span> Bonton</span> 
+            </div>
+        </header>
+
+        <hr>
+
+        <section id="inicio" class="hero">
+            <div class="hero-background"></div>
+            <div class="hero-content">
+                <h2> Pregunta de impacto  </h2>
+                <p> Texto de bienvenida</p>
+                <a href="#explora-museo" class="cta-button">Boton</a>
+            </div>
+        </section>
+
+        <hr>
+        
+        <section id="sobre-nosotros">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <p>Aquí encontrarás el texto indicativo sobre nosotros, una herramienta breve que te permitirá conocer de manera rápida quiénes somos y qué hacemos.</p>
+            <p>Aquí encontrarás el texti indicativo sobre nosotros, una herramienta breve que te permitirá conocer de manera rápida quiénes somos y qué hacemos.</p>
+            <button class="cta-button">Boton</button>
+
+            <hr style="margin-top: 40px;">
+
+            <div class="about-details-section">
+                <div>
+                    <h3>Misión</h3>
+                    <p>Aquí estará el texto de la misión.</p>
+                </div>
+                <div>
+                    <h3>Visión</h3>
+                    <p>Aquí estará el texto de la visión.</p>
+                </div>
+                <div>
+                    <h3>Propósito</h3>
+                    <p>Aquí estará el texto del propósito.</p>
+                </div>
+                <div>
+                    <h3>Historia</h3>
+                    <p>Aquí estará el texto de la historia.</p>
+                </div>
+                <div>
+                    <h3>Inspiración</h3>
+                    <p>Aquí estará el texto de la inspiración.</p>
+                </div>
+                <div>
+                    <h3>Importancia de la Lectura</h3>
+                    <p>Aquí estará el texto sobre la importancia de la lectura.</p>
+                </div>
+                <div>
+                    <h3>Año de Creación</h3>
+                    <p>Aquí estará el texto del año de creación.</p>
+                </div>
+            </div>
+
+            <hr style="margin-top: 40px;">
+
+            <h2 class="section-title" style="margin-top: 50px;">Conoce a Nuestro Equipo</h2>
+            <div class="team-members-container">
+                <div class="team-member-card">
+                    <div class="team-member-image">[Foto Integrante 1]</div>
+                    <p class="team-member-name">Nombre Integrante 1</p>
+                    <p style="font-size: 0.9em; color: #555;">[Cargo 1]</p>
+                </div>
+                <div class="team-member-card">
+                    <div class="team-member-image">[Foto Integrante 2]</div>
+                    <p class="team-member-name">Nombre Integrante 2</p>
+                    <p style="font-size: 0.9em; color: #555;">[Cargo 2]</p>
+                </div>
+                <div class="team-member-card">
+                    <div class="team-member-image">[Foto Integrante 3]</div>
+                    <p class="team-member-name">Nombre Integrante 3</p>
+                    <p style="font-size: 0.9em; color: #555;">[Cargo 3]</p>
+                </div>
+                
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="explora-museo">
+            <h2 class="section-title">Título inicial para explorar cómic</h2>
+            <div style="text-align: center;">
+                <div style="width: 100%; max-width: 800px; height: 350px; background-color: var(--color-negro); border: 2px solid var(--color-sangre); display: flex; justify-content: center; align-items: center; color: var(--color-brumoso); font-size: 1.2em; margin: 0 auto 20px auto;">
+                    [Imagen o animación del cómic interactivo]
+                </div>
+                <p>Aquí se encontrará el texto explicativo</p>
+                <button class="cta-button" style="background-color: var(--color-sangre); color: var(--color-brumoso); border: none;">Boton</button>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="personajes">
+            <h2 class="section-title">Conoce a los Personajes</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Texto introductorio seccion personajes.</p>
+            <div class="characters-container">
+                <div class="character-card">
+                    <div class="character-image">[Foto Personaje 1]</div>
+                    <p class="character-name">Personaje A</p>
+                    <button class="cta-button">Boton</button>
+                </div>
+                <div class="character-card">
+                    <div class="character-image">[Foto Personaje 2]</div>
+                    <p class="character-name">Personaje B</p>
+                    <button class="cta-button">Boton</button>
+                </div>
+                <div class="character-card">
+                    <div class="character-image">[Foto Personaje 3]</div>
+                    <p class="character-name">Personaje C</p>
+                    <button class="cta-button">Boton</button>
+                </div>
+                <div class="character-card">
+                    <div class="character-image">[Foto Personaje 4]</div>
+                    <p class="character-name">Personaje D</p>
+                    <button class="cta-button">Boton</button>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="recomendaciones">
+            <h2 class="section-title">Titulo de recomendaciones de libros </h2>
+            <div style="text-align: center;">
+                <h3>duna frace introductoria </h3>
+                <p>testo explicativo sobre la seccion</p>
+                <button class="cta-button" style="background-color: var(--color-moho); color: var(--color-brumoso); border: none;">Boton </button>
+            </div>
+            
+            <h3 style="text-align: center; margin-top: 40px; color: var(--color-negro);">Nuestras Sugerencias</h3>
+            <div class="recommendations-showcase">
+                <div>[Portada Rec. 1]</div>
+                <div>[Portada Rec. 2]</div>
+                <div>[Portada Rec. 3]</div>
+                <div>[Portada Rec. 4]</div>
+            </div>
+        </section>
+
+        <hr>
+
+        <footer>
+            <div style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 20px;">
+                
+                <div style="display: flex; flex-direction: column; gap: 10px; margin: 10px 0;">
+                    <a href="#" style="color: var(--color-brumoso); text-decoration: none;">Política de privacidad y manejo de datos</a>
+                    <a href="#" style="color: var(--color-brumoso); text-decoration: none;">Términos y Condiciones</a>
+                    <a href="#" style="color: var(--color-brumoso); text-decoration: none;">Aviso de Cookies</a>
+                </div>
+                <div class="footer-social-icons">
+                    <a href="#" class="footer-social-icon" style="background-color: #c13584;" aria-label="Instagram">IG</a>
+                    <a href="#" class="footer-social-icon" style="background-color: #00acee;" aria-label="X (Twitter)">X</a>
+                    <a href="#" class="footer-social-icon" style="background-color: #FF0000;" aria-label="YouTube">YT</a>
+                    <h3>no son botones son idicadores de redes sociales</h3>
+                </div>
+            </div>
+            <div style="margin-top: 20px;">
+                <p class="love-slogan">"La emoción más antigua y más fuerte de la humanidad, es el miedo; y el tipo de miedo más antiguo y más fuerte es el miedo a lo desconocido." - H.P. Lovecraft</p>
+                <p style="text-align: center; font-size: 0.9em; margin-top: 10px;">
+                    Derechos reservados © 2025 Grimorio.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Grimorio Wireframe cargado.");
+        });
+    </script>
+</body>
+</html>
